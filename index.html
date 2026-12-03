@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VelvetPulse — Interactive AI Roleplay Studio</title>
+  <title>VelvetPulse — Live AI Roleplay & Media Studio</title>
   <style>
     :root {
       --bg: #0b0d13;
@@ -13,8 +13,8 @@
       --muted: #98a2b3;
       --accent: #7c5cff;
       --border: #2a3245;
-      --user-bubble: #2b235a;
-      --ai-bubble: #1a202e;
+      --user-bubble: #261e4d;
+      --ai-bubble: #1b2130;
     }
 
     body.bold-mode {
@@ -25,7 +25,7 @@
       --muted: #d69db8;
       --accent: #ff2a7a;
       --border: #4a1a36;
-      --user-bubble: #4c1434;
+      --user-bubble: #471230;
       --ai-bubble: #240d1b;
     }
 
@@ -40,28 +40,26 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Age Verification Gate */
+    /* Instant Age Verification Gate */
     #ageGate {
       position: fixed;
       inset: 0;
-      background: rgba(5, 6, 10, 0.96);
+      background: rgba(5, 6, 10, 0.97);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 9999;
-    }
-    #ageGate.closed {
-      display: none !important;
+      z-index: 99999;
     }
     .gate-box {
       background: #141822;
       border: 1px solid #2e374d;
       border-radius: 16px;
-      max-width: 430px;
+      max-width: 420px;
       width: 100%;
       padding: 24px;
       text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
     .gate-badge {
       display: inline-block;
@@ -70,7 +68,7 @@
       border: 1px solid rgba(255, 42, 122, 0.4);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -87,15 +85,15 @@
       padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 50;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .brand { font-size: 1.2rem; font-weight: 800; }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; }
+    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.3px; }
     .pill {
       font-size: 0.72rem;
       padding: 3px 8px;
@@ -104,7 +102,6 @@
       border: 1px solid var(--border);
       color: var(--muted);
     }
-    .top-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     button {
       background: var(--panel-2);
@@ -113,7 +110,7 @@
       padding: 8px 12px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
     }
     button.primary {
@@ -137,7 +134,7 @@
     .diamond-num { color: #38bdf8; }
 
     main {
-      max-width: 1120px;
+      max-width: 1080px;
       width: 100%;
       margin: 0 auto;
       padding: 14px;
@@ -146,7 +143,7 @@
       flex: 1;
     }
 
-    .categories {
+    .cats {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -166,7 +163,7 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: 1fr 300px;
+      grid-template-columns: 1fr 290px;
       gap: 14px;
       align-items: start;
     }
@@ -183,24 +180,22 @@
       gap: 12px;
     }
 
-    .scene-header {
+    .scene-top {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
-    .scene-title { margin: 2px 0 4px; font-size: 1.15rem; }
     .muted { color: var(--muted); font-size: 0.82rem; }
 
-    .chat-feed {
+    .chat-box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      height: 340px;
+      height: 330px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -208,7 +203,7 @@
     }
     .msg {
       max-width: 88%;
-      padding: 10px 13px;
+      padding: 10px 12px;
       border-radius: 12px;
       font-size: 0.9rem;
       line-height: 1.45;
@@ -223,44 +218,33 @@
       align-self: flex-start;
       background: var(--ai-bubble);
     }
-    .msg.system {
+    .msg.sys {
       align-self: center;
       max-width: 100%;
       background: var(--panel-2);
-      font-size: 0.8rem;
       color: var(--muted);
+      font-size: 0.8rem;
       text-align: center;
     }
-    .msg-meta {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
 
-    .media-frame {
+    .media-card {
       margin-top: 8px;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #07090e;
+      background: linear-gradient(135deg, #1b1744, var(--accent));
+      padding: 14px;
     }
-    .media-frame canvas {
-      display: block;
-      width: 100%;
-      max-height: 220px;
-    }
-    .media-caption {
-      padding: 7px 10px;
-      font-size: 0.76rem;
-      color: var(--muted);
-      background: var(--panel-2);
-      display: flex;
-      justify-content: space-between;
+    .media-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      margin-bottom: 6px;
     }
 
-    .composer { display: grid; gap: 8px; }
     .input-row { display: flex; gap: 8px; }
     input[type="text"] {
       flex: 1;
@@ -272,9 +256,9 @@
       font-size: 0.9rem;
       outline: none;
     }
-    .action-grid {
+    .grid-btns {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
       gap: 8px;
     }
     .cost-tag { display: block; font-size: 0.72rem; opacity: 0.85; font-weight: 500; }
@@ -291,300 +275,229 @@
 </head>
 <body>
 
-  <!-- Age Gate -->
+  <!-- Instant-Close Age Verification Gate -->
   <div id="ageGate">
     <div class="gate-box">
       <div class="gate-badge">AGE VERIFICATION GATE</div>
-      <h2 style="margin: 4px 0 8px;">Welcome to VelvetPulse</h2>
-      <p class="muted" style="line-height: 1.5; margin: 0;">
-        Includes <strong>Standard Dark</strong> mode and optional <strong>18+ Bold</strong> mode. Select your access level to enter.
+      <h2 style="margin: 6px 0;">Welcome to VelvetPulse</h2>
+      <p style="color: #98a2b3; font-size: 0.88rem; line-height: 1.5; margin: 0;">
+        Includes <strong>Standard Dark</strong> mode and optional <strong>18+ Bold</strong> mode. Choose your access level to enter the live studio.
       </p>
       <div class="gate-actions">
-        <button type="button" class="primary" id="btn18Plus">I am 18+ (Full Access)</button>
-        <button type="button" id="btnUnder18">Under 18 (Standard Only)</button>
+        <button type="button" class="primary" onclick="window.isAdult=true; document.getElementById('ageGate').style.display='none'; document.getElementById('ageBadge').textContent='18+ Verified';">I am 18+ (Full Access)</button>
+        <button type="button" onclick="window.isAdult=false; document.getElementById('ageGate').style.display='none'; document.getElementById('ageBadge').textContent='Standard';">Under 18 (Standard)</button>
       </div>
     </div>
   </div>
 
-  <!-- Header -->
+  <!-- Top Bar -->
   <header>
     <div class="brand-wrap">
       <div class="brand">VelvetPulse</div>
       <span class="pill" id="ageBadge">Standard</span>
     </div>
-    <div class="top-controls">
-      <button type="button" id="themeBtn">Theme: Standard Dark</button>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+      <button type="button" onclick="toggleTheme()">Theme Switch</button>
       <div class="wallet-box">
-        <span>Diamonds:</span>
-        <span class="diamond-num" id="diamondCount">100</span>
+        <span>💎</span>
+        <span class="diamond-num" id="bal">100</span>
       </div>
-      <button type="button" id="refillBtn">Auto-Refill (+50)</button>
+      <button type="button" onclick="refill()">Auto-Refill (+50)</button>
     </div>
   </header>
 
   <main>
-    <div class="categories" id="categoryBar"></div>
+    <!-- Categories -->
+    <div class="cats" id="catList"></div>
 
     <div class="workspace">
+      <!-- Roleplay & Media Studio -->
       <section class="card">
-        <div class="scene-header">
+        <div class="scene-top">
           <div>
-            <div class="muted" id="sceneMeta">Standard Dark • For You</div>
-            <h2 class="scene-title" id="episodeTitle">Episode 1: Midnight Signal</h2>
-            <div class="muted" id="characterLine">Partner: Aria Vance — Neon Rooftop Lounge</div>
+            <div class="muted" id="subMeta">Standard Dark • For You</div>
+            <h2 id="epTitle" style="margin: 4px 0 2px; font-size: 1.15rem;">Episode 1: Midnight Signal</h2>
+            <div class="muted" id="partnerLine">Partner: Aria Vance — Neon Rooftop Lounge</div>
           </div>
           <div style="display: flex; gap: 6px;">
-            <button type="button" id="nextEpBtn">Next Episode</button>
-            <button type="button" class="subtle" id="resetBtn">Reset</button>
+            <button type="button" onclick="nextEp()">Next Episode</button>
+            <button type="button" class="subtle" onclick="resetGame()">Reset</button>
           </div>
         </div>
 
-        <div class="chat-feed" id="chatFeed"></div>
+        <div class="chat-box" id="feed">
+          <div class="msg ai"><strong>Aria Vance:</strong> Rain taps against the glass dome. Aria smiles softly. "Tell me what you're looking for tonight..."</div>
+        </div>
 
-        <div class="composer">
-          <div class="input-row">
-            <input type="text" id="userInput" placeholder="Write your roleplay message..." />
-            <button type="button" class="primary" id="sendBtn">Send (-2)</button>
-          </div>
+        <div class="input-row">
+          <input type="text" id="msgInput" placeholder="Write your roleplay message or scene prompt..." />
+          <button type="button" class="primary" onclick="play('simple')">Send (-2)</button>
+        </div>
 
-          <div class="action-grid">
-            <button type="button" id="actSimple">Simple Chat<span class="cost-tag">2 Diamonds</span></button>
-            <button type="button" id="actSoul">Soul Deep Chat<span class="cost-tag">5 Diamonds</span></button>
-            <button type="button" id="actImage">Scene Image<span class="cost-tag">5 Diamonds</span></button>
-            <button type="button" class="primary" id="actVideo">Motion Video<span class="cost-tag">40 Diamonds</span></button>
-          </div>
+        <div class="grid-btns">
+          <button type="button" onclick="play('simple')">Simple Chat<span class="cost-tag">2 Diamonds</span></button>
+          <button type="button" onclick="play('soul')">Soul Deep Chat<span class="cost-tag">5 Diamonds</span></button>
+          <button type="button" onclick="play('image')">Scene Image<span class="cost-tag">5 Diamonds</span></button>
+          <button type="button" class="primary" onclick="play('video')">Motion Video<span class="cost-tag">40 Diamonds</span></button>
         </div>
       </section>
 
+      <!-- Wallet & Mode Panel -->
       <aside class="card">
-        <h3 style="margin: 0; font-size: 1rem;">Wallet & Mode</h3>
+        <h3 style="margin: 0; font-size: 1rem;">Wallet & Studio Info</h3>
         <div>
           <div class="stat-row"><span class="muted">Daily Credit</span><strong>100 Diamonds</strong></div>
           <div class="stat-row"><span class="muted">Auto-Refill</span><strong>+50 (when &lt; 40)</strong></div>
           <div class="stat-row"><span class="muted">Active Theme</span><strong id="modeStat">Standard Dark</strong></div>
-          <div class="stat-row"><span class="muted">API Target</span><strong>localhost:3000</strong></div>
+          <div class="stat-row"><span class="muted">Local API</span><strong>localhost:3000</strong></div>
         </div>
-        <button type="button" class="subtle" id="reopenGateBtn">Change Age Access</button>
+        <button type="button" class="subtle" onclick="document.getElementById('ageGate').style.display='flex';">Change Age Access</button>
       </aside>
     </div>
   </main>
 
   <script>
-    const CATEGORIES = [
+    window.isAdult = false;
+    let diamonds = 100;
+    let bold = false;
+    let cat = "For You";
+    let ep = 1;
+
+    const cats = [
       "For You", "Latest", "Fantasy", "Sci-Fi", "Lifestyle",
       "Adventure", "Girls", "Guys", "Romance", "Late Night"
     ];
 
-    const EPISODES = [
-      { title: "Episode 1: Midnight Signal", partner: "Aria Vance — Neon Rooftop Lounge", intro: "Rain taps against the glass dome. Aria smiles softly. 'Tell me what you're looking for tonight.'" },
+    const episodes = [
+      { title: "Episode 1: Midnight Signal", partner: "Aria Vance — Neon Rooftop Lounge", intro: "Rain taps against the glass dome. Aria smiles softly. 'Tell me what you're looking for tonight...'" },
       { title: "Episode 2: Velvet Crossroads", partner: "Elena — Candlelit Terrace", intro: "City lights glow below as Elena leans closer. 'Stay a little longer—the night just started.'" },
       { title: "Episode 3: Neon Afterhours", partner: "Sora — Private Penthouse", intro: "Soft amber light fills the room. 'No rush tonight—what's your next move?'" }
     ];
 
-    const COSTS = { simple: 2, soul: 5, image: 5, video: 40 };
-
-    let diamonds = 100;
-    let isAdult = false;
-    let boldMode = false;
-    let category = "For You";
-    let epIndex = 0;
-
-    function closeGate(adultChoice) {
-      isAdult = Boolean(adultChoice);
-      if (!isAdult) boldMode = false;
-      const gate = document.getElementById("ageGate");
-      gate.classList.add("closed");
-      gate.style.display = "none";
-      updateUI();
-      addSystem(isAdult ? "18+ Access enabled. Both themes are unlocked." : "Standard access enabled.");
-    }
-
-    function openGate() {
-      const gate = document.getElementById("ageGate");
-      gate.classList.remove("closed");
-      gate.style.display = "flex";
-    }
-
-    function renderCategories() {
-      const bar = document.getElementById("categoryBar");
-      bar.innerHTML = "";
-      CATEGORIES.forEach((cat) => {
+    function drawCats() {
+      const box = document.getElementById("catList");
+      box.innerHTML = "";
+      cats.forEach((c) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "cat-btn" + (cat === category ? " active" : "");
-        b.textContent = cat;
-        b.addEventListener("click", () => {
-          category = cat;
-          updateUI();
-          addSystem("Switched category to " + category + ".");
-        });
-        bar.appendChild(b);
+        b.className = "cat-btn" + (c === cat ? " active" : "");
+        b.textContent = c;
+        b.onclick = () => {
+          cat = c;
+          drawCats();
+          updateMeta();
+          addSys("Category switched to " + cat + ".");
+        };
+        box.appendChild(b);
       });
     }
 
-    function updateUI() {
-      document.body.classList.toggle("bold-mode", boldMode);
-      document.getElementById("diamondCount").textContent = diamonds;
-      document.getElementById("themeBtn").textContent = boldMode ? "Theme: 18+ Bold" : "Theme: Standard Dark";
-      document.getElementById("modeStat").textContent = boldMode ? "18+ Bold" : "Standard Dark";
-      document.getElementById("ageBadge").textContent = isAdult ? "18+ Verified" : "Standard";
-      document.getElementById("sceneMeta").textContent = (boldMode ? "18+ Bold" : "Standard Dark") + " • " + category;
-
-      const ep = EPISODES[epIndex % EPISODES.length];
-      document.getElementById("episodeTitle").textContent = ep.title;
-      document.getElementById("characterLine").textContent = "Partner: " + ep.partner;
-      renderCategories();
+    function updateMeta() {
+      document.getElementById("subMeta").textContent = (bold ? "18+ Bold" : "Standard Dark") + " • " + cat;
+      document.getElementById("modeStat").textContent = bold ? "18+ Bold" : "Standard Dark";
+      document.getElementById("bal").textContent = diamonds;
+      const cur = episodes[(ep - 1) % episodes.length];
+      document.getElementById("epTitle").textContent = cur.title;
+      document.getElementById("partnerLine").textContent = "Partner: " + cur.partner;
     }
 
-    function addSystem(text) {
-      const feed = document.getElementById("chatFeed");
-      const d = document.createElement("div");
-      d.className = "msg system";
-      d.textContent = text;
-      feed.appendChild(d);
-      feed.scrollTop = feed.scrollHeight;
-    }
-
-    function addMsg(role, label, text, canvasNode) {
-      const feed = document.getElementById("chatFeed");
-      const d = document.createElement("div");
-      d.className = "msg " + role;
-
-      const m = document.createElement("div");
-      m.className = "msg-meta";
-      m.textContent = label;
-      d.appendChild(m);
-
-      const t = document.createElement("div");
-      t.textContent = text;
-      d.appendChild(t);
-
-      if (canvasNode) d.appendChild(canvasNode);
-
-      feed.appendChild(d);
-      feed.scrollTop = feed.scrollHeight;
-    }
-
-    function makeVisual(kind, promptText) {
-      const wrap = document.createElement("div");
-      wrap.className = "media-frame";
-
-      const canvas = document.createElement("canvas");
-      canvas.width = 560;
-      canvas.height = 240;
-      const ctx = canvas.getContext("2d");
-
-      const g = ctx.createLinearGradient(0, 0, 560, 240);
-      if (boldMode) {
-        g.addColorStop(0, "#240817");
-        g.addColorStop(1, "#ff2a7a");
-      } else {
-        g.addColorStop(0, "#0f172a");
-        g.addColorStop(1, "#7c5cff");
-      }
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 560, 240);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 20px system-ui, sans-serif";
-      ctx.fillText((kind === "video" ? "▶ MOTION VIDEO" : "🖼 SCENE IMAGE") + " • " + category, 20, 42);
-
-      ctx.fillStyle = "rgba(255,255,255,0.88)";
-      ctx.font = "14px system-ui, sans-serif";
-      ctx.fillText((promptText || "Roleplay scene render").slice(0, 56), 20, 206);
-
-      const cap = document.createElement("div");
-      cap.className = "media-caption";
-      cap.innerHTML = "<span>" + (kind === "video" ? "Video Clip (-40 💎)" : "Scene Image (-5 💎)") + "</span><span>" + (boldMode ? "18+ Bold" : "Standard") + "</span>";
-
-      wrap.appendChild(canvas);
-      wrap.appendChild(cap);
-      return wrap;
-    }
-
-    function runAction(type) {
-      const cost = COSTS[type];
-      if (diamonds < cost) {
-        addSystem("Not enough diamonds (" + cost + " needed). Tap Auto-Refill (+50).");
+    function toggleTheme() {
+      if (!window.isAdult) {
+        addSys("18+ Bold theme requires 18+ access. Tap 'Change Age Access' to unlock.");
         return;
       }
-
-      const input = document.getElementById("userInput");
-      const msg = input.value.trim();
-      diamonds -= cost;
-      updateUI();
-
-      addMsg("user", "You", msg || ("[" + type.toUpperCase() + " action]"));
-      input.value = "";
-
-      let media = null;
-      if (type === "image") media = makeVisual("image", msg);
-      if (type === "video") media = makeVisual("video", msg);
-
-      const ep = EPISODES[epIndex % EPISODES.length];
-      const partnerName = ep.partner.split("—")[0].trim();
-      const reply = type === "soul"
-        ? partnerName + " connects deeply with your words in " + category + " (" + (boldMode ? "18+ Bold" : "Standard Dark") + ")."
-        : partnerName + " responds to your move in " + category + ".";
-
-      addMsg("ai", partnerName + " (-" + cost + " 💎)", reply, media);
+      bold = !bold;
+      document.body.classList.toggle("bold-mode", bold);
+      updateMeta();
+      addSys("Switched to " + (bold ? "18+ Bold" : "Standard Dark") + " theme.");
     }
 
-    // Event listeners
-    document.getElementById("btn18Plus").addEventListener("click", () => closeGate(true));
-    document.getElementById("btnUnder18").addEventListener("click", () => closeGate(false));
-    document.getElementById("reopenGateBtn").addEventListener("click", openGate);
-
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      if (!isAdult) {
-        addSystem("Select 'I am 18+ (Full Access)' in Change Age Access to unlock 18+ Bold.");
-        return;
-      }
-      boldMode = !boldMode;
-      updateUI();
-      addSystem("Theme changed to " + (boldMode ? "18+ Bold" : "Standard Dark") + ".");
-    });
-
-    document.getElementById("refillBtn").addEventListener("click", () => {
+    function refill() {
       if (diamonds >= 40) {
-        addSystem("Auto-Refill is available when diamonds are below 40.");
+        addSys("Auto-Refill (+50) unlocks when balance is below 40 diamonds.");
         return;
       }
       diamonds += 50;
-      updateUI();
-      addSystem("Auto-Refill added +50 diamonds.");
-    });
+      updateMeta();
+      addSys("Auto-Refill credited +50 diamonds!");
+    }
 
-    document.getElementById("nextEpBtn").addEventListener("click", () => {
-      epIndex = (epIndex + 1) % EPISODES.length;
-      updateUI();
-      const ep = EPISODES[epIndex];
-      addMsg("ai", ep.partner.split("—")[0].trim() + " • " + ep.title, ep.intro);
-    });
+    function nextEp() {
+      ep += 1;
+      updateMeta();
+      const cur = episodes[(ep - 1) % episodes.length];
+      addSys("Started " + cur.title + " in " + cat + ".");
+    }
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
+    function resetGame() {
       diamonds = 100;
-      epIndex = 0;
-      document.getElementById("chatFeed").innerHTML = "";
-      updateUI();
-      const ep = EPISODES[0];
-      addMsg("ai", ep.partner.split("—")[0].trim() + " • " + ep.title, ep.intro);
+      ep = 1;
+      cat = "For You";
+      drawCats();
+      updateMeta();
+      document.getElementById("feed").innerHTML =
+        `<div class="msg ai"><strong>Aria Vance:</strong> ${episodes[0].intro}</div>`;
+      addSys("Session reset to 100 diamonds & Episode 1.");
+    }
+
+    function addSys(txt) {
+      const f = document.getElementById("feed");
+      f.innerHTML += `<div class="msg sys">${txt}</div>`;
+      f.scrollTop = f.scrollHeight;
+    }
+
+    function play(type) {
+      const costs = { simple: 2, soul: 5, image: 5, video: 40 };
+      const cost = costs[type];
+      if (diamonds < cost) {
+        addSys("Not enough diamonds (" + cost + " needed). Tap Auto-Refill (+50).");
+        return;
+      }
+
+      const inp = document.getElementById("msgInput");
+      const text = inp.value.trim();
+      diamonds -= cost;
+      updateMeta();
+
+      const f = document.getElementById("feed");
+      f.innerHTML += `<div class="msg user">${text || "[" + type.toUpperCase() + " action]"}</div>`;
+      inp.value = "";
+
+      const cur = episodes[(ep - 1) % episodes.length];
+      const partnerName = cur.partner.split("—")[0].trim();
+
+      let mediaHtml = "";
+      if (type === "image") {
+        mediaHtml = `
+          <div class="media-card">
+            <div class="media-badge">SCENE IMAGE • -5 💎</div>
+            <div><strong>${cat} Visual Render</strong> (${bold ? "18+ Bold" : "Standard Dark"})</div>
+            <div style="font-size:0.8rem; opacity:0.85; margin-top:4px;">${text || "Atmospheric roleplay frame generated"}</div>
+          </div>`;
+      } else if (type === "video") {
+        mediaHtml = `
+          <div class="media-card">
+            <div class="media-badge">MOTION VIDEO • -40 💎</div>
+            <div><strong>Live Motion Sequence</strong> (${cat})</div>
+            <div style="font-size:0.8rem; opacity:0.85; margin-top:4px;">${text || "Cinematic motion loop rendered"}</div>
+          </div>`;
+      }
+
+      const reply = type === "soul"
+        ? `${partnerName} leans in with deep emotion in ${cat}: "I feel every word you're saying. Where should we go next?"`
+        : `${partnerName} responds in ${cat}: "Interesting move... tell me what happens next."`;
+
+      f.innerHTML += `<div class="msg ai"><strong>${partnerName} (-${cost} 💎):</strong> ${reply}${mediaHtml}</div>`;
+      f.scrollTop = f.scrollHeight;
+    }
+
+    document.getElementById("msgInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") play("simple");
     });
 
-    document.getElementById("sendBtn").addEventListener("click", () => runAction("simple"));
-    document.getElementById("actSimple").addEventListener("click", () => runAction("simple"));
-    document.getElementById("actSoul").addEventListener("click", () => runAction("soul"));
-    document.getElementById("actImage").addEventListener("click", () => runAction("image"));
-    document.getElementById("actVideo").addEventListener("click", () => runAction("video"));
-
-    document.getElementById("userInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") runAction("simple");
-    });
-
-    // Initial boot
-    updateUI();
-    addMsg("ai", "Aria Vance • Episode 1: Midnight Signal", EPISODES[0].intro);
+    drawCats();
+    updateMeta();
   </script>
 </body>
-        </html>
-        
+  </html>
+  
