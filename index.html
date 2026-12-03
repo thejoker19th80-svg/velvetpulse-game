@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VelvetPulse — Trial Build</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #181b24;
+      --panel-2: #202532;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #7c5cff;
+      --border: #2b3142;
+    }
+    body.bold-mode {
+      --bg: #140910;
+      --panel: #220e1b;
+      --panel-2: #2e1325;
+      --text: #fff3f8;
+      --muted: #d4a6be;
+      --accent: #ff2e7e;
+      --border: #4a1c39;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .wallet {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 18px; display: grid; gap: 18px; }
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .cat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .log {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 150px;
+      max-height: 280px;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .log p { margin: 0 0 8px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">VelvetPulse</div>
+    <div class="controls">
+      <button id="themeToggle">Mode: Standard Dark</button>
+      <div class="wallet">Diamonds: <span id="diamondCount">100</span></div>
+      <button id="refillBtn">Auto-Refill (+50)</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="categories" id="categoryBar"></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div>
+          <div class="muted" id="modeLabel">Standard Dark Theme</div>
+          <h2 id="episodeTitle" style="margin: 6px 0 4px;">Episode 1: Midnight Signal</h2>
+          <div class="muted" id="activeCategory">Category: For You</div>
+        </div>
+        <div class="log" id="storyLog">
+          <p><strong>Narrator:</strong> Welcome to VelvetPulse trial build. Choose an action below to test diamond costs and episode progression.</p>
+        </div>
+        <div class="actions">
+          <button class="primary" onclick="spendAction('Simple Chat', 2)">Simple Chat (-2)</button>
+          <button onclick="spendAction('Soul Chat', 5)">Soul Chat (-5)</button>
+          <button onclick="spendAction('Image', 5)">Image (-5)</button>
+          <button onclick="spendAction('Video', 40)">Video (-40)</button>
+          <button onclick="nextEpisode()">Next Episode</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin: 0;">Trial Notes</h3>
+        <p class="muted" style="margin: 0;">
+          Local API target: <code>http://localhost:3000</code>. Test theme switch, categories, episode flow, and diamond costs/refill here before moving to Termux.
+        </p>
+        <div class="muted" id="statusText">Status: Ready for trial run</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CATEGORIES = [
+      "For You", "Latest", "Fantasy", "Sci-Fi", "Lifestyle",
+      "Adventure", "Girls", "Guys", "Romance", "Late Night"
+    ];
+    const EPISODES = [
+      "Episode 1: Midnight Signal",
+      "Episode 2: Velvet Crossroads",
+      "Episode 3: Neon Afterhours"
+    ];
+
+    let diamonds = 100;
+    let isBold = false;
+    let activeCat = CATEGORIES[0];
+    let epIndex = 0;
+
+    const diamondEl = document.getElementById("diamondCount");
+    const themeBtn = document.getElementById("themeToggle");
+    const modeLabel = document.getElementById("modeLabel");
+    const categoryBar = document.getElementById("categoryBar");
+    const activeCatEl = document.getElementById("activeCategory");
+    const episodeTitleEl = document.getElementById("episodeTitle");
+    const storyLog = document.getElementById("storyLog");
+    const statusText = document.getElementById("statusText");
+
+    function renderCategories() {
+      categoryBar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.textContent = cat;
+        btn.className = "cat-btn" + (cat === activeCat ? " active" : "");
+        btn.onclick = () => {
+          activeCat = cat;
+          activeCatEl.textContent = "Category: " + activeCat;
+          appendLog("System", `Switched category to ${activeCat}.`);
+          renderCategories();
+        };
+        categoryBar.appendChild(btn);
+      });
+    }
+
+    function appendLog(sender, text) {
+      const p = document.createElement("p");
+      p.innerHTML = `<strong>${sender}:</strong> ${text}`;
+      storyLog.appendChild(p);
+      storyLog.scrollTop = storyLog.scrollHeight;
+    }
+
+    function updateDiamonds(val) {
+      diamonds = Math.max(0, val);
+      diamondEl.textContent = diamonds;
+    }
+
+    function spendAction(label, cost) {
+      if (diamonds < cost) {
+        statusText.textContent = `Not enough diamonds for ${label} (needs ${cost}). Use Auto-Refill.`;
+        appendLog("System", `Insufficient diamonds for ${label} (${cost} required).`);
+        return;
+      }
+      updateDiamonds(diamonds - cost);
+      statusText.textContent = `${label} used (-${cost} diamonds).`;
+      appendLog(label, `[${isBold ? "18+ Bold" : "Standard Dark"} | ${activeCat}] Action triggered (-${cost} diamonds).`);
+    }
+
+    function nextEpisode() {
+      epIndex = (epIndex + 1) % EPISODES.length;
+      episodeTitleEl.textContent = EPISODES[epIndex];
+      appendLog("Episode", `Started ${EPISODES[epIndex]} in ${activeCat}.`);
+    }
+
+    themeBtn.onclick = () => {
+      isBold = !isBold;
+      document.body.classList.toggle("bold-mode", isBold);
+      themeBtn.textContent = isBold ? "Mode: 18+ Bold" : "Mode: Standard Dark";
+      modeLabel.textContent = isBold ? "18+ Bold Theme" : "Standard Dark Theme";
+      appendLog("Theme", `Switched to ${isBold ? "18+ Bold" : "Standard Dark"} mode.`);
+    };
+
+    document.getElementById("refillBtn").onclick = () => {
+      updateDiamonds(diamonds + 50);
+      statusText.textContent = "Auto-Refill added +50 diamonds.";
+      appendLog("Wallet", "Auto-Refill credited +50 diamonds.");
+    };
+
+    renderCategories();
+  </script>
+</body>
+  </html>
+  
