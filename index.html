@@ -3,501 +3,451 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VelvetPulse — Live AI Roleplay & Media Studio</title>
+  <title>VelvetPulse — Roleplay & Media Studio</title>
   <style>
     :root {
-      --bg: #0b0d13;
-      --panel: #141822;
-      --panel-2: #1c2230;
-      --text: #f3f5f9;
-      --muted: #98a2b3;
-      --accent: #7c5cff;
-      --border: #2a3245;
-      --user-bubble: #261e4d;
-      --ai-bubble: #1b2130;
+      --bg: #0b0a14;
+      --panel: #151326;
+      --panel-2: #1d1a33;
+      --text: #f5f3ff;
+      --muted: #a8a3c2;
+      --accent: #a855f7;
+      --accent-2: #ec4899;
+      --lime: #b8ff2c;
+      --border: rgba(255, 255, 255, 0.1);
     }
-
-    body.bold-mode {
-      --bg: #12060d;
-      --panel: #1d0b16;
-      --panel-2: #291020;
-      --text: #fff1f7;
-      --muted: #d69db8;
-      --accent: #ff2a7a;
-      --border: #4a1a36;
-      --user-bubble: #471230;
-      --ai-bubble: #240d1b;
-    }
-
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: background 0.2s ease, color 0.2s ease;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding-bottom: 92px;
     }
-
-    /* Instant Age Verification Gate */
-    #ageGate {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 6, 10, 0.97);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 99999;
-    }
-    .gate-box {
-      background: #141822;
-      border: 1px solid #2e374d;
-      border-radius: 16px;
-      max-width: 420px;
-      width: 100%;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-    .gate-badge {
-      display: inline-block;
-      background: rgba(255, 42, 122, 0.16);
-      color: #ff5c99;
-      border: 1px solid rgba(255, 42, 122, 0.4);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .gate-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    header {
-      background: var(--panel);
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 10, 20, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 12px 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 50;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 8px; }
-    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; }
     .pill {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
       background: var(--panel-2);
       border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    button {
-      background: var(--panel-2);
       color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
       cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
     }
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
+    .pill.active, .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border: none;
       color: #fff;
-    }
-    button.subtle { background: transparent; color: var(--muted); }
-
-    .wallet-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
       font-weight: 700;
     }
-    .diamond-num { color: #38bdf8; }
-
-    main {
-      max-width: 1080px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 14px;
-      display: grid;
-      gap: 14px;
-      flex: 1;
-    }
-
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .cat-btn {
-      white-space: nowrap;
+    .btn-lime {
+      background: var(--lime);
+      color: #0b0a14;
+      border: none;
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
+      padding: 11px 16px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .cat-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    select, input, textarea {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      width: 100%;
     }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 1fr 290px;
-      gap: 14px;
-      align-items: start;
+    .topbar select { width: auto; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 14px; }
+    .poster-card { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      cursor: pointer;
     }
-    @media (max-width: 860px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-
+    .chip.active { background: #fff; color: #0b0a14; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .scene-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-    .muted { color: var(--muted); font-size: 0.82rem; }
-
-    .chat-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 12px;
-      height: 330px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
-    .msg {
-      max-width: 88%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      border: 1px solid var(--border);
-    }
-    .msg.user {
-      align-self: flex-end;
-      background: var(--user-bubble);
-      border-color: var(--accent);
-    }
-    .msg.ai {
-      align-self: flex-start;
-      background: var(--ai-bubble);
-    }
-    .msg.sys {
-      align-self: center;
-      max-width: 100%;
-      background: var(--panel-2);
-      color: var(--muted);
-      font-size: 0.8rem;
-      text-align: center;
-    }
-
-    .media-card {
-      margin-top: 8px;
-      border-radius: 10px;
+    .story-card {
+      position: relative;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: linear-gradient(135deg, #1b1744, var(--accent));
-      padding: 14px;
-    }
-    .media-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.35);
-      margin-bottom: 6px;
-    }
-
-    .input-row { display: flex; gap: 8px; }
-    input[type="text"] {
-      flex: 1;
       background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      outline: none;
+      cursor: pointer;
     }
-    .grid-btns {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-      gap: 8px;
+    .story-media { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+    .story-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 14px 12px 10px;
+      background: linear-gradient(transparent, rgba(8, 7, 15, 0.92));
     }
-    .cost-tag { display: block; font-size: 0.72rem; opacity: 0.85; font-weight: 500; }
-
-    .stat-row {
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chat-log { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+    .msg { padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+    .msg.user { background: #291847; border-color: rgba(168, 85, 247, 0.45); align-self: flex-end; max-width: 86%; }
+    .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(168,85,247,0.22); color: #f3e8ff; margin-bottom: 6px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 40;
       display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      padding: 6px 0;
-      border-bottom: 1px dashed var(--border);
+      gap: 10px;
+      background: rgba(24, 21, 43, 0.95);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
     }
-    .stat-row:last-child { border-bottom: none; }
+    .dock button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .dock button.active { background: var(--lime); color: #0b0a14; }
+    .sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 5, 12, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .sheet.open { display: flex; }
+    .sheet-box { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .fallback-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1d1238, #0c2338);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-
-  <!-- Instant-Close Age Verification Gate -->
-  <div id="ageGate">
-    <div class="gate-box">
-      <div class="gate-badge">AGE VERIFICATION GATE</div>
-      <h2 style="margin: 6px 0;">Welcome to VelvetPulse</h2>
-      <p style="color: #98a2b3; font-size: 0.88rem; line-height: 1.5; margin: 0;">
-        Includes <strong>Standard Dark</strong> mode and optional <strong>18+ Bold</strong> mode. Choose your access level to enter the live studio.
-      </p>
-      <div class="gate-actions">
-        <button type="button" class="primary" onclick="window.isAdult=true; document.getElementById('ageGate').style.display='none'; document.getElementById('ageBadge').textContent='18+ Verified';">I am 18+ (Full Access)</button>
-        <button type="button" onclick="window.isAdult=false; document.getElementById('ageGate').style.display='none'; document.getElementById('ageBadge').textContent='Standard';">Under 18 (Standard)</button>
-      </div>
+  <header class="topbar">
+    <div class="brand">
+      <span>VelvetPulse</span>
+      <span id="ageBadge" class="pill active">18+</span>
     </div>
-  </div>
-
-  <!-- Top Bar -->
-  <header>
-    <div class="brand-wrap">
-      <div class="brand">VelvetPulse</div>
-      <span class="pill" id="ageBadge">Standard</span>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-      <button type="button" onclick="toggleTheme()">Theme Switch</button>
-      <div class="wallet-box">
-        <span>💎</span>
-        <span class="diamond-num" id="bal">100</span>
-      </div>
-      <button type="button" onclick="refill()">Auto-Refill (+50)</button>
+    <div class="controls">
+      <select id="langSelect" aria-label="Language">
+        <option value="Hinglish">Hinglish</option>
+        <option value="Hindi">Hindi</option>
+        <option value="English">English</option>
+      </select>
+      <select id="toneSelect" aria-label="Mood Tone">
+        <option value="SFW">SFW Mode</option>
+        <option value="Mature 18+">Mature 18+</option>
+      </select>
+      <span class="pill">💎 <strong id="creditsText">500</strong></span>
+      <button id="refillBtn" class="pill">Refill +500</button>
+      <button id="apiConfigBtn" class="pill">API</button>
     </div>
   </header>
 
-  <main>
-    <!-- Categories -->
-    <div class="cats" id="catList"></div>
+  <main class="wrap">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="poster-card">
+        <svg viewBox="0 0 1200 460" width="100%" height="auto" role="img" aria-label="VelvetPulse Neon Banner">
+          <defs>
+            <linearGradient id="bgG" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0d0b1a" />
+              <stop offset="55%" stop-color="#22133f" />
+              <stop offset="100%" stop-color="#091b2e" />
+            </linearGradient>
+            <linearGradient id="accG" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#ec4899" />
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="460" rx="24" fill="url(#bgG)" />
+          <circle cx="940" cy="230" r="130" fill="none" stroke="url(#accG)" stroke-width="3" opacity="0.7" />
+          <polygon points="940,125 1025,230 940,335 855,230" fill="#17102c" stroke="#f472b6" stroke-width="3" />
+          <text x="64" y="135" fill="#fff" font-size="60" font-weight="800">VelvetPulse</text>
+          <text x="64" y="186" fill="#d8d2f0" font-size="24">Roleplay Chat • Scene Images • Motion &amp; Video Studio</text>
+          <text x="64" y="242" fill="#f472b6" font-size="19" font-weight="700">Simple 2💎 • Soul 5💎 • Image 5💎 • Video 40💎 • 500/day</text>
+          <rect x="64" y="292" width="220" height="52" rx="14" fill="url(#accG)" />
+          <text x="174" y="325" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Open Studios</text>
+        </svg>
+      </div>
 
-    <div class="workspace">
-      <!-- Roleplay & Media Studio -->
-      <section class="card">
-        <div class="scene-top">
+      <div id="categoryChips" class="chips"></div>
+      <div id="storyGrid" class="grid-2"></div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="view-chat" class="view">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
           <div>
-            <div class="muted" id="subMeta">Standard Dark • For You</div>
-            <h2 id="epTitle" style="margin: 4px 0 2px; font-size: 1.15rem;">Episode 1: Midnight Signal</h2>
-            <div class="muted" id="partnerLine">Partner: Aria Vance — Neon Rooftop Lounge</div>
+            <strong id="activeCharName">Aria Vance</strong>
+            <div id="activeCharMeta" class="muted">Romance • Neon Rooftop Lounge</div>
           </div>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" onclick="nextEp()">Next Episode</button>
-            <button type="button" class="subtle" onclick="resetGame()">Reset</button>
+          <div class="row">
+            <select id="chatMode" style="width:auto">
+              <option value="Simple Chat">Simple Chat (2 💎)</option>
+              <option value="Soul Chat">Soul Chat (5 💎)</option>
+            </select>
+            <button class="pill" onclick="switchView('create')">+ Create</button>
           </div>
         </div>
-
-        <div class="chat-box" id="feed">
-          <div class="msg ai"><strong>Aria Vance:</strong> Rain taps against the glass dome. Aria smiles softly. "Tell me what you're looking for tonight..."</div>
+        <div class="row" style="margin-top:10px">
+          <button class="pill" onclick="injectCmd('*leans in close* ')">/action</button>
+          <button class="pill" onclick="injectCmd('*smirks and reacts* ')">/react</button>
+          <button class="pill" onclick="injectCmd('[Scene shift: midnight rain] ')">/scene</button>
         </div>
+      </div>
 
-        <div class="input-row">
-          <input type="text" id="msgInput" placeholder="Write your roleplay message or scene prompt..." />
-          <button type="button" class="primary" onclick="play('simple')">Send (-2)</button>
-        </div>
+      <div id="chatLog" class="chat-log"></div>
+      <div class="row">
+        <input id="chatInput" placeholder="Apna message ya action likhein..." />
+        <button id="sendChatBtn" class="btn-primary" style="padding:11px 18px;border-radius:12px;cursor:pointer">Send</button>
+      </div>
+    </section>
 
-        <div class="grid-btns">
-          <button type="button" onclick="play('simple')">Simple Chat<span class="cost-tag">2 Diamonds</span></button>
-          <button type="button" onclick="play('soul')">Soul Deep Chat<span class="cost-tag">5 Diamonds</span></button>
-          <button type="button" onclick="play('image')">Scene Image<span class="cost-tag">5 Diamonds</span></button>
-          <button type="button" class="primary" onclick="play('video')">Motion Video<span class="cost-tag">40 Diamonds</span></button>
-        </div>
-      </section>
+    <!-- IMAGE STUDIO -->
+    <section id="view-image" class="view">
+      <div class="chips">
+        <button class="chip active" data-imgtab="create">Create Image</button>
+        <button class="chip" data-imgtab="edit">Edit Image</button>
+        <button class="chip" data-imgtab="fusion">Image Fusion</button>
+      </div>
 
-      <!-- Wallet & Mode Panel -->
-      <aside class="card">
-        <h3 style="margin: 0; font-size: 1rem;">Wallet & Studio Info</h3>
-        <div>
-          <div class="stat-row"><span class="muted">Daily Credit</span><strong>100 Diamonds</strong></div>
-          <div class="stat-row"><span class="muted">Auto-Refill</span><strong>+50 (when &lt; 40)</strong></div>
-          <div class="stat-row"><span class="muted">Active Theme</span><strong id="modeStat">Standard Dark</strong></div>
-          <div class="stat-row"><span class="muted">Local API</span><strong>localhost:3000</strong></div>
+      <div id="img-create" class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <strong>Text Prompt -> Scene Image</strong>
+          <span class="badge">5 💎</span>
         </div>
-        <button type="button" class="subtle" onclick="document.getElementById('ageGate').style.display='flex';">Change Age Access</button>
-      </aside>
-    </div>
+        <div class="row" style="margin-bottom:10px">
+          <button class="pill" onclick="setImgPreset('Neon rooftop portrait, cinematic lighting, anime style')">Anime Portrait</button>
+          <button class="pill" onclick="setImgPreset('Ghibli style enchanted forest lantern scene')">Ghibli Scene</button>
+          <button class="pill" onclick="setImgPreset('Editorial moody studio poster with glowing diamond')">Studio Poster</button>
+        </div>
+        <textarea id="imgPrompt" rows="3" placeholder="Scene prompt likhein..."></textarea>
+        <div class="row" style="margin-top:10px">
+          <button id="genImgBtn" class="btn-lime">Generate Image (5 💎)</button>
+        </div>
+      </div>
+
+      <div id="img-edit" class="card" style="display:none">
+        <strong>Edit Image</strong>
+        <p class="muted">Reference image select karein aur edit note likhein.</p>
+        <input type="file" id="editFileInput" accept="image/*" />
+        <input id="editNote" style="margin-top:8px" placeholder="e.g. Warm golden sunset lighting" />
+        <button class="btn-primary" style="margin-top:10px;padding:10px 16px;border-radius:12px;cursor:pointer" onclick="queueMedia('image', document.getElementById('editNote').value || 'Edit portrait')">Apply Edit (5 💎)</button>
+      </div>
+
+      <div id="img-fusion" class="card" style="display:none">
+        <strong>Image Fusion (@Pic1 + @Pic2)</strong>
+        <div class="grid-2" style="margin:8px 0">
+          <div class="fallback-box"><strong>@Pic1</strong><span class="muted">Character A</span></div>
+          <div class="fallback-box"><strong>@Pic2</strong><span class="muted">Character B / Scene</span></div>
+        </div>
+        <textarea id="fusionPrompt" rows="2" placeholder="@Pic1 meets @Pic2 in a neon cafe..."></textarea>
+        <button class="btn-primary" style="margin-top:10px;padding:10px 16px;border-radius:12px;cursor:pointer" onclick="queueMedia('image', document.getElementById('fusionPrompt').value || 'Fusion scene')">Fuse Images (5 💎)</button>
+      </div>
+
+      <div id="imageResults" class="grid-2" style="margin-top:12px"></div>
+    </section>
+
+    <!-- VIDEO STUDIO -->
+    <section id="view-video" class="view">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <strong>Image / Prompt -> Video Studio</strong>
+          <span class="badge">40 💎</span>
+        </div>
+        <input type="file" id="vidFrameInput" accept="image/*" style="margin-bottom:8px" />
+        <textarea id="vidPrompt" rows="3" placeholder="Slow camera pan, subtle motion, cinematic lighting..."></textarea>
+        <div class="row" style="margin-top:10px">
+          <label class="pill"><input type="checkbox" id="vidAudio" checked /> Audio On</label>
+          <label class="pill"><input type="checkbox" id="vidHq" checked /> Higher Resolution</label>
+          <button id="genVidBtn" class="btn-lime">Generate Video (40 💎)</button>
+        </div>
+      </div>
+      <div id="videoResults" class="grid-2" style="margin-top:12px"></div>
+    </section>
+
+    <!-- CREATE ROLEPLAY WIZARD -->
+    <section id="view-create" class="view">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <strong>Create Roleplay (1 Character -> 2 Story -> 3 Video)</strong>
+          <span id="wizardStepBadge" class="badge">Step 1/3</span>
+        </div>
+        <div id="step-1">
+          <input id="charName" placeholder="Character Name (e.g. Captain Mira)" style="margin-bottom:8px" />
+          <textarea id="charBg" rows="3" placeholder="Background & motivation..." style="margin-bottom:8px"></textarea>
+          <textarea id="charGreeting" rows="2" placeholder="Greeting with {{user}} and *action*..." style="margin-bottom:8px"></textarea>
+          <div class="row" style="margin-bottom:8px">
+            <button class="pill" onclick="appendGreeting(' {{user}} ')">+ {{user}}</button>
+            <button class="pill" onclick="appendGreeting(' *leans in* ')">+ *action*</button>
+          </div>
+          <input id="charTone" placeholder="Speaking Tone (Gentle, Playful, Mysterious, Commanding)" />
+          <button class="btn-primary" style="margin-top:10px;padding:10px 16px;border-radius:12px;cursor:pointer" onclick="setWizardStep(2)">Next: Story</button>
+        </div>
+        <div id="step-2" style="display:none">
+          <input id="storyTitle" placeholder="Episode / Story Title" style="margin-bottom:8px" />
+          <textarea id="storySetting" rows="3" placeholder="Setting & mood..." style="margin-bottom:8px"></textarea>
+          <div class="row">
+            <button class="pill" onclick="setWizardStep(1)">Back</button>
+            <button class="btn-primary" style="padding:10px 16px;border-radius:12px;cursor:pointer" onclick="setWizardStep(3)">Next: Video &amp; Save</button>
+          </div>
+        </div>
+        <div id="step-3" style="display:none">
+          <p class="muted">Save karte hi character Home grid aur Chat mein add ho jayega.</p>
+          <div class="row">
+            <button class="pill" onclick="setWizardStep(2)">Back</button>
+            <button id="saveCharBtn" class="btn-lime">Save &amp; Start Roleplay</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- + SHEET -->
+  <div id="plusSheet" class="sheet" onclick="if(event.target===this)closePlus()">
+    <div class="sheet-box">
+      <strong>Quick Launch</strong>
+      <button class="btn-lime" onclick="closePlus();switchView('chat')">ROLEPLAY</button>
+      <button class="btn-lime" onclick="closePlus();switchView('video')">VIDEO (40 💎)</button>
+      <button class="btn-lime" onclick="closePlus();switchView('image')">IMAGE (5 💎)</button>
+      <button class="pill" onclick="closePlus();switchView('create')">CREATE CHARACTER</button>
+    </div>
+  </div>
+
+  <!-- API MODAL -->
+  <div id="apiSheet" class="sheet" onclick="if(event.target===this)closeApi()">
+    <div class="sheet-box">
+      <strong>Backend API Config</strong>
+      <input id="apiBaseInput" placeholder="https://personal-diamond-api.onrender.com" />
+      <input id="apiKeyInput" placeholder="x-api-key (dmd_...)" />
+      <button id="saveApiBtn" class="btn-primary" style="padding:10px;border-radius:12px;cursor:pointer">Save Config</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM DOCK -->
+  <nav class="dock" aria-label="Bottom Navigation">
+    <button data-view="home" class="active">Home</button>
+    <button data-view="video">Video</button>
+    <button id="dockPlus">+</button>
+    <button data-view="chat">Chat</button>
+    <button data-view="image">Image</button>
+  </nav>
+
   <script>
-    window.isAdult = false;
-    let diamonds = 100;
-    let bold = false;
-    let cat = "For You";
-    let ep = 1;
+    const DAILY_CREDITS = 500;
+    const COSTS = { "Simple Chat": 2, "Soul Chat": 5, image: 5, video: 40 };
+    const CATEGORIES = ["For you", "Latest", "Girls", "Guys", "Anime", "Romance", "Fantasy", "Lifestyle", "Sci-Fi", "Drama", "Mafia", "Paranormal"];
 
-    const cats = [
-      "For You", "Latest", "Fantasy", "Sci-Fi", "Lifestyle",
-      "Adventure", "Girls", "Guys", "Romance", "Late Night"
-    ];
+    const state = {
+      credits: Number(localStorage.getItem("vp_credits") || DAILY_CREDITS),
+      apiBase: localStorage.getItem("vp_api_base") || "https://personal-diamond-api.onrender.com",
+      apiKey: localStorage.getItem("vp_api_key") || "",
+      category: "For you",
+      activeChar: { name: "Aria Vance", meta: "Romance • Neon Rooftop Lounge", mood: "Romance" },
+      characters: JSON.parse(localStorage.getItem("vp_chars") || "null") || [
+        { name: "Aria Vance", meta: "Romance • Neon Rooftop Lounge", mood: "Romance", count: "1.2K", tag: "HI" },
+        { name: "Kaelen Voss", meta: "Fantasy • Midnight Signal", mood: "Fantasy", count: "840", tag: "EN" },
+        { name: "Rhea Sen", meta: "Anime • Cafe Twist", mood: "Anime", count: "610", tag: "HINGLISH" },
+        { name: "Vikram Dev", meta: "Mafia • Rainy Penthouse", mood: "Mafia", count: "950", tag: "HI" }
+      ]
+    };
 
-    const episodes = [
-      { title: "Episode 1: Midnight Signal", partner: "Aria Vance — Neon Rooftop Lounge", intro: "Rain taps against the glass dome. Aria smiles softly. 'Tell me what you're looking for tonight...'" },
-      { title: "Episode 2: Velvet Crossroads", partner: "Elena — Candlelit Terrace", intro: "City lights glow below as Elena leans closer. 'Stay a little longer—the night just started.'" },
-      { title: "Episode 3: Neon Afterhours", partner: "Sora — Private Penthouse", intro: "Soft amber light fills the room. 'No rush tonight—what's your next move?'" }
-    ];
+    const creditsText = document.getElementById("creditsText");
+    function renderCredits() {
+      creditsText.textContent = state.credits;
+      localStorage.setItem("vp_credits", String(state.credits));
+    }
+    function spendCredits(cost) {
+      if (state.credits < cost) {
+        alert("Diamonds khatam! Refill +500 dabayein.");
+        return false;
+      }
+      state.credits -= cost;
+      renderCredits();
+      return true;
+    }
 
-    function drawCats() {
-      const box = document.getElementById("catList");
-      box.innerHTML = "";
-      cats.forEach((c) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "cat-btn" + (c === cat ? " active" : "");
-        b.textContent = c;
-        b.onclick = () => {
-          cat = c;
-          drawCats();
-          updateMeta();
-          addSys("Category switched to " + cat + ".");
-        };
-        box.appendChild(b);
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + name)?.classList.add("active");
+      document.querySelectorAll(".dock button[data-view]").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === name);
       });
     }
+    document.querySelectorAll(".dock button[data-view]").forEach(b => {
+      b.addEventListener("click", () => switchView(b.dataset.view));
+    });
+    document.getElementById("dockPlus").addEventListener("click", () => document.getElementById("plusSheet").classList.add("open"));
+    function closePlus() { document.getElementById("plusSheet").classList.remove("open"); }
 
-    function updateMeta() {
-      document.getElementById("subMeta").textContent = (bold ? "18+ Bold" : "Standard Dark") + " • " + cat;
-      document.getElementById("modeStat").textContent = bold ? "18+ Bold" : "Standard Dark";
-      document.getElementById("bal").textContent = diamonds;
-      const cur = episodes[(ep - 1) % episodes.length];
-      document.getElementById("epTitle").textContent = cur.title;
-      document.getElementById("partnerLine").textContent = "Partner: " + cur.partner;
-    }
-
-    function toggleTheme() {
-      if (!window.isAdult) {
-        addSys("18+ Bold theme requires 18+ access. Tap 'Change Age Access' to unlock.");
-        return;
-      }
-      bold = !bold;
-      document.body.classList.toggle("bold-mode", bold);
-      updateMeta();
-      addSys("Switched to " + (bold ? "18+ Bold" : "Standard Dark") + " theme.");
-    }
-
-    function refill() {
-      if (diamonds >= 40) {
-        addSys("Auto-Refill (+50) unlocks when balance is below 40 diamonds.");
-        return;
-      }
-      diamonds += 50;
-      updateMeta();
-      addSys("Auto-Refill credited +50 diamonds!");
-    }
-
-    function nextEp() {
-      ep += 1;
-      updateMeta();
-      const cur = episodes[(ep - 1) % episodes.length];
-      addSys("Started " + cur.title + " in " + cat + ".");
-    }
-
-    function resetGame() {
-      diamonds = 100;
-      ep = 1;
-      cat = "For You";
-      drawCats();
-      updateMeta();
-      document.getElementById("feed").innerHTML =
-        `<div class="msg ai"><strong>Aria Vance:</strong> ${episodes[0].intro}</div>`;
-      addSys("Session reset to 100 diamonds & Episode 1.");
-    }
-
-    function addSys(txt) {
-      const f = document.getElementById("feed");
-      f.innerHTML += `<div class="msg sys">${txt}</div>`;
-      f.scrollTop = f.scrollHeight;
-    }
-
-    function play(type) {
-      const costs = { simple: 2, soul: 5, image: 5, video: 40 };
-      const cost = costs[type];
-      if (diamonds < cost) {
-        addSys("Not enough diamonds (" + cost + " needed). Tap Auto-Refill (+50).");
-        return;
-      }
-
-      const inp = document.getElementById("msgInput");
-      const text = inp.value.trim();
-      diamonds -= cost;
-      updateMeta();
-
-      const f = document.getElementById("feed");
-      f.innerHTML += `<div class="msg user">${text || "[" + type.toUpperCase() + " action]"}</div>`;
-      inp.value = "";
-
-      const cur = episodes[(ep - 1) % episodes.length];
-      const partnerName = cur.partner.split("—")[0].trim();
-
-      let mediaHtml = "";
-      if (type === "image") {
-        mediaHtml = `
-          <div class="media-card">
-            <div class="media-badge">SCENE IMAGE • -5 💎</div>
-            <div><strong>${cat} Visual Render</strong> (${bold ? "18+ Bold" : "Standard Dark"})</div>
-            <div style="font-size:0.8rem; opacity:0.85; margin-top:4px;">${text || "Atmospheric roleplay frame generated"}</div>
-          </div>`;
-      } else if (type === "video") {
-        mediaHtml = `
-          <div class="media-card">
-            <div class="media-badge">MOTION VIDEO • -40 💎</div>
-            <div><strong>Live Motion Sequence</strong> (${cat})</div>
-            <div style="font-size:0.8rem; opacity:0.85; margin-top:4px;">${text || "Cinematic motion loop rendered"}</div>
-          </div>`;
-      }
-
-      const reply = type === "soul"
-        ? `${partnerName} leans in with deep emotion in ${cat}: "I feel every word you're saying. Where should we go next?"`
-        : `${partnerName} responds in ${cat}: "Interesting move... tell me what happens next."`;
-
-      f.innerHTML += `<div class="msg ai"><strong>${partnerName} (-${cost} 💎):</strong> ${reply}${mediaHtml}</div>`;
-      f.scrollTop = f.scrollHeight;
-    }
-
-    document.getElementById("msgInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") play("simple");
+    document.getElementById("refillBtn").addEventListener("click", () => {
+      state.credits = DAILY_CREDITS;
+      renderCredits();
     });
 
-    drawCats();
-    updateMeta();
-  </script>
-</body>
-  </html>
-  
+    document.getElementById("apiConfigBtn").addEventListener("click", () => {
+      document.getElementById("apiBaseInput").value = state.apiBase;
+      document.getElementById("apiKeyInput").value = state.apiKey;
+      document.getElementById("apiSheet").classList.add("open");
+    });
+    function closeApi() { document.getElementById("apiSheet").classList.remove("open"); }
+    document.getElementById("saveApiBtn").addEventListener("click", () => {
+      state.apiBase = document.getElementById("apiBaseInput").value.trim() || state.apiBase;
+      state.apiKey = document.getElementById("apiKeyInput").value.trim();
+      localStorage.setItem("vp_api_base", state.apiBase);
+      localStorage.setItem("vp_api_key", state.apiKey);
+      closeApi();
+    });
+
+    // Categories & Story Grid
