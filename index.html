@@ -383,4 +383,125 @@
         document.getElementById("introActions").style.display = "none";
         document.getElementById("liveComposer").style.display = "block";
       });
-      document.getElementById("enterLiveBtn").a
+      document.getElementById("enterLiveBtn").addEventListener("click", () => {
+        document.getElementById("introActions").style.display = "none";
+        document.getElementById("liveComposer").style.display = "block";
+        document.getElementById("stageEpisodeBadge").textContent = "LIVE CALL";
+      });
+
+      document.querySelectorAll(".twist-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById("stageInput");
+          inp.value = btn.dataset.twist + inp.value;
+          inp.focus();
+        });
+      });
+
+      document.getElementById("sendStageBtn").addEventListener("click", async () => {
+        const inp = document.getElementById("stageInput");
+        const cmd = inp.value.trim();
+        if (!cmd) return;
+        const mode = document.getElementById("chatMode").value;
+        const cost = COST[mode] || 2;
+        if (!spend(cost)) return;
+
+        state.alias = document.getElementById("aliasInput").value.trim() || "Player";
+        state.customEp = document.getElementById("epInput").value.trim();
+        if (state.customEp) document.getElementById("stageEpisodeBadge").textContent = state.customEp;
+        inp.value = "";
+
+        let reply = "*" + state.active.name + " reacts to " + state.alias + "* — \"" + cmd + "\" twists the scene.";
+        if (state.apiKey) {
+          try {
+            const r = await fetch(state.apiBase + "/api/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-api-key": state.apiKey },
+              body: JSON.stringify({
+                message: cmd, character: state.active.name, user: state.alias,
+                episode: state.customEp || state.active.episode, mode,
+                language: document.getElementById("langSelect").value,
+                tone: document.getElementById("toneSelect").value
+              })
+            });
+            const d = await r.json();
+            if (typeof d.remainingCredits === "number") { state.credits = d.remainingCredits; syncCredits(); }
+            if (d.reply) reply = d.reply;
+          } catch (_) {}
+        }
+        document.getElementById("stageLine").textContent = reply;
+        const hist = document.getElementById("stageHistory");
+        hist.innerHTML = "<div><strong>" + state.alias + ":</strong> " + cmd + "</div><div><strong>" + state.active.name + ":</strong> " + reply + "</div>" + hist.innerHTML;
+      });
+
+      document.getElementById("submitStoryBtn").addEventListener("click", () => {
+        const name = document.getElementById("newCharName").value.trim() || "Violet";
+        const title = document.getElementById("newStoryTitle").value.trim() || "Living Twist";
+        const hook = document.getElementById("newBg").value.trim() || "A dynamic story shaped by your commands.";
+        const cat = document.getElementById("newTone").value.trim() || "Romance";
+        const item = { name, title, cat, hook };
+        state.stories.unshift(item);
+        renderFeed();
+        openStage(item, true);
+      });
+
+      document.querySelectorAll("[data-itab]").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-itab]").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        ["create", "edit", "fusion"].forEach(t => {
+          document.getElementById("itab-" + t).style.display = b.dataset.itab === t ? "block" : "none";
+        });
+      }));
+      document.querySelectorAll(".ipreset").forEach(b => b.addEventListener("click", () => {
+        document.getElementById("imgPrompt").value = b.dataset.p;
+      }));
+
+      async function runMedia(type, prompt, targetId) {
+        const cost = COST[type] || 5;
+        if (!spend(cost)) return;
+        const feed = document.getElementById(targetId);
+        const card = document.createElement("div");
+        card.className = "story-card alt2";
+        const imgSrc = makeCardPng(type.toUpperCase(), prompt);
+        card.innerHTML = '<img class="media-thumb" src="' + imgSrc + '" alt="' + type + '" /><strong>' + prompt + '</strong><span class="muted">' + type.toUpperCase() + '</span>';
+        feed.prepend(card);
+
+        if (!state.apiKey) return;
+        try {
+          const r = await fetch(state.apiBase + "/api/media/generate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-api-key": state.apiKey },
+            body: JSON.stringify({ type, prompt })
+          });
+          const d = await r.json();
+          if (typeof d.remainingCredits === "number") { state.credits = d.remainingCredits; syncCredits(); }
+        } catch (_) {}
+      }
+
+      document.getElementById("genImgBtn").addEventListener("click", () => runMedia("image", document.getElementById("imgPrompt").value.trim() || "Neon scene", "imageFeed"));
+      document.getElementById("genEditBtn").addEventListener("click", () => runMedia("image", document.getElementById("editPrompt").value.trim() || "Edit scene", "imageFeed"));
+      document.getElementById("genFusionBtn").addEventListener("click", () => runMedia("image", (document.getElementById("pic1").value || "@Pic1") + " + " + (document.getElementById("pic2").value || "@Pic2"), "imageFeed"));
+      document.getElementById("genVidBtn").addEventListener("click", () => runMedia("video", document.getElementById("vidPrompt").value.trim() || "Cinematic motion", "videoFeed"));
+      document.getElementById("genAnimBtn").addEventListener("click", () => runMedia("animation", document.getElementById("vidPrompt").value.trim() || "Live motion", "videoFeed"));
+
+      document.getElementById("refillBtn").addEventListener("click", () => { state.credits = DAILY; syncCredits(); });
+      const apiSheet = document.getElementById("apiSheet");
+      document.getElementById("apiBtn").addEventListener("click", () => {
+        document.getElementById("apiBase").value = state.apiBase;
+        document.getElementById("apiKey").value = state.apiKey;
+        apiSheet.classList.add("open");
+      });
+      document.getElementById("closeApiBtn").addEventListener("click", () => apiSheet.classList.remove("open"));
+      document.getElementById("saveApiBtn").addEventListener("click", () => {
+        state.apiBase = document.getElementById("apiBase").value.trim() || state.apiBase;
+        state.apiKey = document.getElementById("apiKey").value.trim();
+        safeSet("vp_api_base", state.apiBase);
+        safeSet("vp_api_key", state.apiKey);
+        apiSheet.classList.remove("open");
+      });
+
+      syncCredits();
+      renderFeed();
+    })();
+  </script>
+</body>
+</html>
