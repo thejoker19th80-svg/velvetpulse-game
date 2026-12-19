@@ -14,7 +14,7 @@
       --accent: #a855f7;
       --accent-2: #ec4899;
       --lime: #b8ff2c;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
     }
     * { box-sizing: border-box; }
     body {
@@ -22,13 +22,13 @@
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(11, 10, 20, 0.9);
+      background: rgba(11, 10, 20, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
@@ -44,7 +44,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 6px 10px;
+      padding: 7px 12px;
       font-size: 12px;
       cursor: pointer;
     }
@@ -73,7 +73,7 @@
       font-size: 14px;
       width: 100%;
     }
-    .topbar select { width: auto; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+    .topbar select { width: auto; padding: 7px 11px; border-radius: 999px; font-size: 12px; }
     .wrap { max-width: 920px; margin: 0 auto; padding: 14px; }
     .poster-card { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px; }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
@@ -84,7 +84,7 @@
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       font-size: 13px;
       cursor: pointer;
     }
@@ -95,6 +95,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
+      margin-bottom: 12px;
     }
     .story-card {
       position: relative;
@@ -104,18 +105,17 @@
       background: var(--panel-2);
       cursor: pointer;
     }
-    .story-media { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
     .story-overlay {
       position: absolute;
       inset: auto 0 0 0;
       padding: 14px 12px 10px;
-      background: linear-gradient(transparent, rgba(8, 7, 15, 0.92));
+      background: linear-gradient(transparent, rgba(8, 7, 15, 0.94));
     }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .chat-log { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
     .msg { padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
     .msg.user { background: #291847; border-color: rgba(168, 85, 247, 0.45); align-self: flex-end; max-width: 86%; }
-    .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(168,85,247,0.22); color: #f3e8ff; margin-bottom: 6px; }
+    .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(168,85,247,0.25); color: #f3e8ff; margin-bottom: 6px; }
     .view { display: none; }
     .view.active { display: block; }
     .dock {
@@ -125,10 +125,10 @@
       transform: translateX(-50%);
       z-index: 40;
       display: flex;
-      gap: 10px;
-      background: rgba(24, 21, 43, 0.95);
+      gap: 6px;
+      background: rgba(24, 21, 43, 0.96);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 999px;
       backdrop-filter: blur(12px);
     }
@@ -147,7 +147,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(6, 5, 12, 0.82);
+      background: rgba(6, 5, 12, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -158,10 +158,8 @@
     .muted { color: var(--muted); font-size: 13px; }
     .fallback-box {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
+      aspect-ratio: 3 / 4;
       background: linear-gradient(135deg, #1d1238, #0c2338);
-      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -188,13 +186,12 @@
         <option value="Mature 18+">Mature 18+</option>
       </select>
       <span class="pill">💎 <strong id="creditsText">500</strong></span>
-      <button id="refillBtn" class="pill">Refill +500</button>
-      <button id="apiConfigBtn" class="pill">API</button>
+      <button id="refillBtn" type="button" class="pill">Refill +500</button>
+      <button id="apiConfigBtn" type="button" class="pill">API</button>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- HOME -->
     <section id="view-home" class="view active">
       <div class="poster-card">
         <svg viewBox="0 0 1200 460" width="100%" height="auto" role="img" aria-label="VelvetPulse Neon Banner">
@@ -215,16 +212,14 @@
           <text x="64" y="135" fill="#fff" font-size="60" font-weight="800">VelvetPulse</text>
           <text x="64" y="186" fill="#d8d2f0" font-size="24">Roleplay Chat • Scene Images • Motion &amp; Video Studio</text>
           <text x="64" y="242" fill="#f472b6" font-size="19" font-weight="700">Simple 2💎 • Soul 5💎 • Image 5💎 • Video 40💎 • 500/day</text>
-          <rect x="64" y="292" width="220" height="52" rx="14" fill="url(#accG)" />
-          <text x="174" y="325" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Open Studios</text>
+          <rect id="bannerStudioBtn" x="64" y="292" width="220" height="52" rx="14" fill="url(#accG)" style="cursor:pointer" />
+          <text x="174" y="325" text-anchor="middle" fill="#fff" font-size="19" font-weight="700" style="pointer-events:none">Open Studios</text>
         </svg>
       </div>
-
       <div id="categoryChips" class="chips"></div>
       <div id="storyGrid" class="grid-2"></div>
     </section>
 
-    <!-- CHAT -->
     <section id="view-chat" class="view">
       <div class="card">
         <div class="row" style="justify-content:space-between">
@@ -237,87 +232,70 @@
               <option value="Simple Chat">Simple Chat (2 💎)</option>
               <option value="Soul Chat">Soul Chat (5 💎)</option>
             </select>
-            <button class="pill" onclick="switchView('create')">+ Create</button>
+            <button id="chatCreateBtn" type="button" class="pill">+ Create</button>
           </div>
         </div>
         <div class="row" style="margin-top:10px">
-          <button class="pill" onclick="injectCmd('*leans in close* ')">/action</button>
-          <button class="pill" onclick="injectCmd('*smirks and reacts* ')">/react</button>
-          <button class="pill" onclick="injectCmd('[Scene shift: midnight rain] ')">/scene</button>
+          <button type="button" class="pill cmd-btn" data-cmd="*leans in close* ">/action</button>
+          <button type="button" class="pill cmd-btn" data-cmd="*smirks and reacts* ">/react</button>
+          <button type="button" class="pill cmd-btn" data-cmd="[Scene shift: midnight rain] ">/scene</button>
         </div>
       </div>
-
       <div id="chatLog" class="chat-log"></div>
       <div class="row">
         <input id="chatInput" placeholder="Apna message ya action likhein..." />
-        <button id="sendChatBtn" class="btn-primary" style="padding:11px 18px;border-radius:12px;cursor:pointer">Send</button>
+        <button id="sendChatBtn" type="button" class="btn-primary" style="padding:11px 18px;border-radius:12px;cursor:pointer">Send</button>
       </div>
     </section>
 
-    <!-- IMAGE STUDIO -->
     <section id="view-image" class="view">
       <div class="chips">
-        <button class="chip active" data-imgtab="create">Create Image</button>
-        <button class="chip" data-imgtab="edit">Edit Image</button>
-        <button class="chip" data-imgtab="fusion">Image Fusion</button>
+        <button type="button" class="chip active" data-imgtab="create">Create Image</button>
+        <button type="button" class="chip" data-imgtab="edit">Edit Image</button>
+        <button type="button" class="chip" data-imgtab="fusion">Image Fusion</button>
       </div>
-
       <div id="img-create" class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:8px">
           <strong>Text Prompt -> Scene Image</strong>
           <span class="badge">5 💎</span>
         </div>
         <div class="row" style="margin-bottom:10px">
-          <button class="pill" onclick="setImgPreset('Neon rooftop portrait, cinematic lighting, anime style')">Anime Portrait</button>
-          <button class="pill" onclick="setImgPreset('Ghibli style enchanted forest lantern scene')">Ghibli Scene</button>
-          <button class="pill" onclick="setImgPreset('Editorial moody studio poster with glowing diamond')">Studio Poster</button>
+          <button type="button" class="pill preset-btn" data-preset="Neon rooftop portrait, cinematic lighting, anime style">Anime Portrait</button>
+          <button type="button" class="pill preset-btn" data-preset="Ghibli style enchanted forest lantern scene">Ghibli Scene</button>
+          <button type="button" class="pill preset-btn" data-preset="Editorial moody studio poster with glowing diamond">Studio Poster</button>
         </div>
         <textarea id="imgPrompt" rows="3" placeholder="Scene prompt likhein..."></textarea>
         <div class="row" style="margin-top:10px">
-          <button id="genImgBtn" class="btn-lime">Generate Image (5 💎)</button>
+          <button id="genImgBtn" type="button" class="btn-lime">Generate Image (5 💎)</button>
         </div>
       </div>
-
       <div id="img-edit" class="card" style="display:none">
         <strong>Edit Image</strong>
-        <p class="muted">Reference image select karein aur edit note likhein.</p>
-        <input type="file" id="editFileInput" accept="image/*" />
         <input id="editNote" style="margin-top:8px" placeholder="e.g. Warm golden sunset lighting" />
-        <button class="btn-primary" style="margin-top:10px;padding:10px 16px;border-radius:12px;cursor:pointer" onclick="queueMedia('image', document.getElementById('editNote').value || 'Edit portrait')">Apply Edit (5 💎)</button>
+        <button id="genEditBtn" type="button" class="btn-primary" style="margin-top:10px;padding:10px 16px;border-radius:12px;cursor:pointer">Apply Edit (5 💎)</button>
       </div>
-
       <div id="img-fusion" class="card" style="display:none">
         <strong>Image Fusion (@Pic1 + @Pic2)</strong>
-        <div class="grid-2" style="margin:8px 0">
-          <div class="fallback-box"><strong>@Pic1</strong><span class="muted">Character A</span></div>
-          <div class="fallback-box"><strong>@Pic2</strong><span class="muted">Character B / Scene</span></div>
-        </div>
-        <textarea id="fusionPrompt" rows="2" placeholder="@Pic1 meets @Pic2 in a neon cafe..."></textarea>
-        <button class="btn-primary" style="margin-top:10px;padding:10px 16px;border-radius:12px;cursor:pointer" onclick="queueMedia('image', document.getElementById('fusionPrompt').value || 'Fusion scene')">Fuse Images (5 💎)</button>
+        <textarea id="fusionPrompt" rows="2" style="margin-top:8px" placeholder="@Pic1 meets @Pic2 in a neon cafe..."></textarea>
+        <button id="genFusionBtn" type="button" class="btn-primary" style="margin-top:10px;padding:10px 16px;border-radius:12px;cursor:pointer">Fuse Images (5 💎)</button>
       </div>
-
-      <div id="imageResults" class="grid-2" style="margin-top:12px"></div>
+      <div id="imageResults" class="grid-2"></div>
     </section>
 
-    <!-- VIDEO STUDIO -->
     <section id="view-video" class="view">
       <div class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:8px">
           <strong>Image / Prompt -> Video Studio</strong>
           <span class="badge">40 💎</span>
         </div>
-        <input type="file" id="vidFrameInput" accept="image/*" style="margin-bottom:8px" />
         <textarea id="vidPrompt" rows="3" placeholder="Slow camera pan, subtle motion, cinematic lighting..."></textarea>
         <div class="row" style="margin-top:10px">
-          <label class="pill"><input type="checkbox" id="vidAudio" checked /> Audio On</label>
-          <label class="pill"><input type="checkbox" id="vidHq" checked /> Higher Resolution</label>
-          <button id="genVidBtn" class="btn-lime">Generate Video (40 💎)</button>
+          <button id="genVidBtn" type="button" class="btn-lime">Generate Video (40 💎)</button>
         </div>
       </div>
-      <div id="videoResults" class="grid-2" style="margin-top:12px"></div>
+      <div id="videoResults" class="grid-2"></div>
     </section>
 
-    <!-- CREATE ROLEPLAY WIZARD -->
     <section id="view-create" class="view">
       <div class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:10px">
@@ -325,129 +303,327 @@
           <span id="wizardStepBadge" class="badge">Step 1/3</span>
         </div>
         <div id="step-1">
-          <input id="charName" placeholder="Character Name (e.g. Captain Mira)" style="margin-bottom:8px" />
-          <textarea id="charBg" rows="3" placeholder="Background & motivation..." style="margin-bottom:8px"></textarea>
-          <textarea id="charGreeting" rows="2" placeholder="Greeting with {{user}} and *action*..." style="margin-bottom:8px"></textarea>
-          <div class="row" style="margin-bottom:8px">
-            <button class="pill" onclick="appendGreeting(' {{user}} ')">+ {{user}}</button>
-            <button class="pill" onclick="appendGreeting(' *leans in* ')">+ *action*</button>
-          </div>
-          <input id="charTone" placeholder="Speaking Tone (Gentle, Playful, Mysterious, Commanding)" />
-          <button class="btn-primary" style="margin-top:10px;padding:10px 16px;border-radius:12px;cursor:pointer" onclick="setWizardStep(2)">Next: Story</button>
+          <input id="charName" placeholder="Character Name" style="margin-bottom:8px" />
+          <textarea id="charBg" rows="3" placeholder="Background..." style="margin-bottom:8px"></textarea>
+          <textarea id="charGreeting" rows="2" placeholder="Greeting with {{user}}..." style="margin-bottom:8px"></textarea>
+          <input id="charTone" placeholder="Speaking Tone (Gentle, Playful, Mysterious)" />
+          <button id="toStep2Btn" type="button" class="btn-primary" style="margin-top:10px;padding:10px 16px;border-radius:12px;cursor:pointer">Next: Story</button>
         </div>
         <div id="step-2" style="display:none">
-          <input id="storyTitle" placeholder="Episode / Story Title" style="margin-bottom:8px" />
+          <input id="storyTitle" placeholder="Episode Title" style="margin-bottom:8px" />
           <textarea id="storySetting" rows="3" placeholder="Setting & mood..." style="margin-bottom:8px"></textarea>
           <div class="row">
-            <button class="pill" onclick="setWizardStep(1)">Back</button>
-            <button class="btn-primary" style="padding:10px 16px;border-radius:12px;cursor:pointer" onclick="setWizardStep(3)">Next: Video &amp; Save</button>
+            <button id="backStep1Btn" type="button" class="pill">Back</button>
+            <button id="toStep3Btn" type="button" class="btn-primary" style="padding:10px 16px;border-radius:12px;cursor:pointer">Next: Save</button>
           </div>
         </div>
         <div id="step-3" style="display:none">
-          <p class="muted">Save karte hi character Home grid aur Chat mein add ho jayega.</p>
+          <p class="muted">Save karte hi character Home aur Chat mein add ho jayega.</p>
           <div class="row">
-            <button class="pill" onclick="setWizardStep(2)">Back</button>
-            <button id="saveCharBtn" class="btn-lime">Save &amp; Start Roleplay</button>
+            <button id="backStep2Btn" type="button" class="pill">Back</button>
+            <button id="saveCharBtn" type="button" class="btn-lime">Save &amp; Start Roleplay</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- + SHEET -->
-  <div id="plusSheet" class="sheet" onclick="if(event.target===this)closePlus()">
+  <div id="plusSheet" class="sheet">
     <div class="sheet-box">
       <strong>Quick Launch</strong>
-      <button class="btn-lime" onclick="closePlus();switchView('chat')">ROLEPLAY</button>
-      <button class="btn-lime" onclick="closePlus();switchView('video')">VIDEO (40 💎)</button>
-      <button class="btn-lime" onclick="closePlus();switchView('image')">IMAGE (5 💎)</button>
-      <button class="pill" onclick="closePlus();switchView('create')">CREATE CHARACTER</button>
+      <button type="button" class="btn-lime" data-go="chat">ROLEPLAY</button>
+      <button type="button" class="btn-lime" data-go="video">VIDEO (40 💎)</button>
+      <button type="button" class="btn-lime" data-go="image">IMAGE (5 💎)</button>
+      <button type="button" class="pill" data-go="create">CREATE CHARACTER</button>
+      <button type="button" class="pill" id="closePlusBtn">Close</button>
     </div>
   </div>
 
-  <!-- API MODAL -->
-  <div id="apiSheet" class="sheet" onclick="if(event.target===this)closeApi()">
+  <div id="apiSheet" class="sheet">
     <div class="sheet-box">
       <strong>Backend API Config</strong>
       <input id="apiBaseInput" placeholder="https://personal-diamond-api.onrender.com" />
       <input id="apiKeyInput" placeholder="x-api-key (dmd_...)" />
-      <button id="saveApiBtn" class="btn-primary" style="padding:10px;border-radius:12px;cursor:pointer">Save Config</button>
+      <button id="saveApiBtn" type="button" class="btn-primary" style="padding:10px;border-radius:12px;cursor:pointer">Save Config</button>
+      <button id="closeApiBtn" type="button" class="pill">Close</button>
     </div>
   </div>
 
-  <!-- BOTTOM DOCK -->
   <nav class="dock" aria-label="Bottom Navigation">
-    <button data-view="home" class="active">Home</button>
-    <button data-view="video">Video</button>
-    <button id="dockPlus">+</button>
-    <button data-view="chat">Chat</button>
-    <button data-view="image">Image</button>
+    <button type="button" data-view="home" class="active">Home</button>
+    <button type="button" data-view="video">Video</button>
+    <button type="button" id="dockPlus">+</button>
+    <button type="button" data-view="chat">Chat</button>
+    <button type="button" data-view="image">Image</button>
   </nav>
 
   <script>
-    const DAILY_CREDITS = 500;
-    const COSTS = { "Simple Chat": 2, "Soul Chat": 5, image: 5, video: 40 };
-    const CATEGORIES = ["For you", "Latest", "Girls", "Guys", "Anime", "Romance", "Fantasy", "Lifestyle", "Sci-Fi", "Drama", "Mafia", "Paranormal"];
+    (function () {
+      const DAILY_CREDITS = 500;
+      const COSTS = { "Simple Chat": 2, "Soul Chat": 5, image: 5, video: 40 };
+      const CATEGORIES = ["For you", "Latest", "Girls", "Guys", "Anime", "Romance", "Fantasy", "Lifestyle", "Sci-Fi", "Drama", "Mafia", "Paranormal"];
 
-    const state = {
-      credits: Number(localStorage.getItem("vp_credits") || DAILY_CREDITS),
-      apiBase: localStorage.getItem("vp_api_base") || "https://personal-diamond-api.onrender.com",
-      apiKey: localStorage.getItem("vp_api_key") || "",
-      category: "For you",
-      activeChar: { name: "Aria Vance", meta: "Romance • Neon Rooftop Lounge", mood: "Romance" },
-      characters: JSON.parse(localStorage.getItem("vp_chars") || "null") || [
-        { name: "Aria Vance", meta: "Romance • Neon Rooftop Lounge", mood: "Romance", count: "1.2K", tag: "HI" },
-        { name: "Kaelen Voss", meta: "Fantasy • Midnight Signal", mood: "Fantasy", count: "840", tag: "EN" },
-        { name: "Rhea Sen", meta: "Anime • Cafe Twist", mood: "Anime", count: "610", tag: "HINGLISH" },
-        { name: "Vikram Dev", meta: "Mafia • Rainy Penthouse", mood: "Mafia", count: "950", tag: "HI" }
-      ]
-    };
-
-    const creditsText = document.getElementById("creditsText");
-    function renderCredits() {
-      creditsText.textContent = state.credits;
-      localStorage.setItem("vp_credits", String(state.credits));
-    }
-    function spendCredits(cost) {
-      if (state.credits < cost) {
-        alert("Diamonds khatam! Refill +500 dabayein.");
-        return false;
+      function safeReadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
       }
-      state.credits -= cost;
-      renderCredits();
-      return true;
-    }
 
-    function switchView(name) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + name)?.classList.add("active");
+      const state = {
+        credits: Number(localStorage.getItem("vp_credits") || DAILY_CREDITS) || DAILY_CREDITS,
+        apiBase: localStorage.getItem("vp_api_base") || "https://personal-diamond-api.onrender.com",
+        apiKey: localStorage.getItem("vp_api_key") || "",
+        category: "For you",
+        activeChar: { name: "Aria Vance", meta: "Romance • Neon Rooftop Lounge", mood: "Romance" },
+        characters: safeReadJSON("vp_chars", [
+          { name: "Aria Vance", meta: "Romance • Neon Rooftop Lounge", mood: "Romance", count: "1.2K", tag: "HI" },
+          { name: "Kaelen Voss", meta: "Fantasy • Midnight Signal", mood: "Fantasy", count: "840", tag: "EN" },
+          { name: "Rhea Sen", meta: "Anime • Cafe Twist", mood: "Anime", count: "610", tag: "HINGLISH" },
+          { name: "Vikram Dev", meta: "Mafia • Rainy Penthouse", mood: "Mafia", count: "950", tag: "HI" }
+        ])
+      };
+
+      const creditsText = document.getElementById("creditsText");
+      function renderCredits() {
+        creditsText.textContent = String(state.credits);
+        try { localStorage.setItem("vp_credits", String(state.credits)); } catch (_) {}
+      }
+      function spendCredits(cost) {
+        if (state.credits < cost) {
+          alert("Diamonds khatam! Refill +500 dabayein.");
+          return false;
+        }
+        state.credits -= cost;
+        renderCredits();
+        return true;
+      }
+
+      function switchView(name) {
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        const target = document.getElementById("view-" + name);
+        if (target) target.classList.add("active");
+        document.querySelectorAll(".dock button[data-view]").forEach(b => {
+          b.classList.toggle("active", b.dataset.view === name);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
       document.querySelectorAll(".dock button[data-view]").forEach(b => {
-        b.classList.toggle("active", b.dataset.view === name);
+        b.addEventListener("click", () => switchView(b.dataset.view));
       });
-    }
-    document.querySelectorAll(".dock button[data-view]").forEach(b => {
-      b.addEventListener("click", () => switchView(b.dataset.view));
-    });
-    document.getElementById("dockPlus").addEventListener("click", () => document.getElementById("plusSheet").classList.add("open"));
-    function closePlus() { document.getElementById("plusSheet").classList.remove("open"); }
+      document.getElementById("bannerStudioBtn").addEventListener("click", () => switchView("image"));
+      document.getElementById("chatCreateBtn").addEventListener("click", () => switchView("create"));
 
-    document.getElementById("refillBtn").addEventListener("click", () => {
-      state.credits = DAILY_CREDITS;
+      const plusSheet = document.getElementById("plusSheet");
+      const apiSheet = document.getElementById("apiSheet");
+      document.getElementById("dockPlus").addEventListener("click", () => plusSheet.classList.add("open"));
+      document.getElementById("closePlusBtn").addEventListener("click", () => plusSheet.classList.remove("open"));
+      plusSheet.querySelectorAll("[data-go]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          plusSheet.classList.remove("open");
+          switchView(btn.dataset.go);
+        });
+      });
+
+      document.getElementById("refillBtn").addEventListener("click", () => {
+        state.credits = DAILY_CREDITS;
+        renderCredits();
+      });
+
+      document.getElementById("apiConfigBtn").addEventListener("click", () => {
+        document.getElementById("apiBaseInput").value = state.apiBase;
+        document.getElementById("apiKeyInput").value = state.apiKey;
+        apiSheet.classList.add("open");
+      });
+      document.getElementById("closeApiBtn").addEventListener("click", () => apiSheet.classList.remove("open"));
+      document.getElementById("saveApiBtn").addEventListener("click", () => {
+        state.apiBase = document.getElementById("apiBaseInput").value.trim() || state.apiBase;
+        state.apiKey = document.getElementById("apiKeyInput").value.trim();
+        try {
+          localStorage.setItem("vp_api_base", state.apiBase);
+          localStorage.setItem("vp_api_key", state.apiKey);
+        } catch (_) {}
+        apiSheet.classList.remove("open");
+      });
+
+      const chipWrap = document.getElementById("categoryChips");
+      const storyGrid = document.getElementById("storyGrid");
+
+      function openCharacter(idx) {
+        const ch = state.characters[idx];
+        if (!ch) return;
+        state.activeChar = ch;
+        document.getElementById("activeCharName").textContent = ch.name;
+        document.getElementById("activeCharMeta").textContent = ch.meta;
+        switchView("chat");
+      }
+
+      function renderGrid() {
+        chipWrap.innerHTML = "";
+        CATEGORIES.forEach(cat => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (cat === state.category ? " active" : "");
+          btn.textContent = cat;
+          btn.addEventListener("click", () => {
+            state.category = cat;
+            renderGrid();
+          });
+          chipWrap.appendChild(btn);
+        });
+
+        storyGrid.innerHTML = "";
+        state.characters.forEach((ch, idx) => {
+          const card = document.createElement("div");
+          card.className = "story-card";
+          card.innerHTML = `
+            <div class="fallback-box">
+              <span class="badge">${ch.tag || "HI"}</span>
+              <strong>${ch.name}</strong>
+              <span class="muted">${ch.mood || "Romance"}</span>
+            </div>
+            <div class="story-overlay">
+              <div><strong>${ch.name}</strong></div>
+              <div class="muted">💬 ${ch.count || "120"} • ${ch.meta || ""}</div>
+            </div>
+          `;
+          card.addEventListener("click", () => openCharacter(idx));
+          storyGrid.appendChild(card);
+        });
+      }
+
+      const chatLog = document.getElementById("chatLog");
+      function addMsg(text, isUser = false, badge = "") {
+        const el = document.createElement("div");
+        el.className = "msg" + (isUser ? " user" : "");
+        el.innerHTML = (badge ? `<div class="badge">${badge}</div>` : "") + text;
+        chatLog.appendChild(el);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      document.querySelectorAll(".cmd-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById("chatInput");
+          inp.value = btn.dataset.cmd + inp.value;
+          inp.focus();
+        });
+      });
+
+      document.getElementById("sendChatBtn").addEventListener("click", async () => {
+        const inp = document.getElementById("chatInput");
+        const text = inp.value.trim();
+        if (!text) return;
+        const mode = document.getElementById("chatMode").value;
+        const cost = COSTS[mode] || 2;
+        if (!spendCredits(cost)) return;
+        inp.value = "";
+        addMsg(text, true, `${mode} (-${cost} 💎)`);
+
+        if (!state.apiKey) {
+          addMsg(`*${state.activeChar.name} reacts* — [${document.getElementById("langSelect").value}] "${text}" par reply diya.`, false, "Local Preview");
+          return;
+        }
+        try {
+          const res = await fetch(`${state.apiBase}/api/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-api-key": state.apiKey },
+            body: JSON.stringify({
+              message: text,
+              character: state.activeChar.name,
+              mood: state.activeChar.mood,
+              mode,
+              language: document.getElementById("langSelect").value,
+              tone: document.getElementById("toneSelect").value
+            })
+          });
+          const data = await res.json();
+          if (typeof data.remainingCredits === "number") { state.credits = data.remainingCredits; renderCredits(); }
+          addMsg(data.reply || "Reply received.", false, `${state.activeChar.name} • Live`);
+        } catch (e) {
+          addMsg("API error: " + e.message, false, "Error");
+        }
+      });
+
+      document.querySelectorAll("[data-imgtab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-imgtab]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.imgtab;
+          document.getElementById("img-create").style.display = tab === "create" ? "block" : "none";
+          document.getElementById("img-edit").style.display = tab === "edit" ? "block" : "none";
+          document.getElementById("img-fusion").style.display = tab === "fusion" ? "block" : "none";
+        });
+      });
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("imgPrompt").value = btn.dataset.preset;
+        });
+      });
+
+      async function queueMedia(type, prompt) {
+        const cost = COSTS[type] || 5;
+        if (!spendCredits(cost)) return;
+        const target = document.getElementById(type === "video" ? "videoResults" : "imageResults");
+        const cardId = "job_" + Date.now();
+        target.insertAdjacentHTML("afterbegin", `
+          <div id="${cardId}" class="card">
+            <div class="badge">${type.toUpperCase()} • READY</div>
+            <div class="fallback-box" style="aspect-ratio:16/9;border-radius:12px">
+              <strong>${type.toUpperCase()} Card</strong>
+              <span class="muted">${prompt}</span>
+            </div>
+          </div>
+        `);
+        if (!state.apiKey) return;
+        try {
+          const res = await fetch(`${state.apiBase}/api/media/generate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-api-key": state.apiKey },
+            body: JSON.stringify({ type, prompt })
+          });
+          const data = await res.json();
+          if (typeof data.remainingCredits === "number") { state.credits = data.remainingCredits; renderCredits(); }
+        } catch (e) {
+          document.getElementById(cardId).insertAdjacentHTML("beforeend", `<div class="muted">${e.message}</div>`);
+        }
+      }
+
+      document.getElementById("genImgBtn").addEventListener("click", () => queueMedia("image", document.getElementById("imgPrompt").value.trim() || "Neon scene"));
+      document.getElementById("genEditBtn").addEventListener("click", () => queueMedia("image", document.getElementById("editNote").value.trim() || "Edit scene"));
+      document.getElementById("genFusionBtn").addEventListener("click", () => queueMedia("image", document.getElementById("fusionPrompt").value.trim() || "Fusion scene"));
+      document.getElementById("genVidBtn").addEventListener("click", () => queueMedia("video", document.getElementById("vidPrompt").value.trim() || "Cinematic pan"));
+
+      function setWizardStep(step) {
+        [1, 2, 3].forEach(n => {
+          document.getElementById("step-" + n).style.display = n === step ? "block" : "none";
+        });
+        document.getElementById("wizardStepBadge").textContent = `Step ${step}/3`;
+      }
+      document.getElementById("toStep2Btn").addEventListener("click", () => setWizardStep(2));
+      document.getElementById("backStep1Btn").addEventListener("click", () => setWizardStep(1));
+      document.getElementById("toStep3Btn").addEventListener("click", () => setWizardStep(3));
+      document.getElementById("backStep2Btn").addEventListener("click", () => setWizardStep(2));
+
+      document.getElementById("saveCharBtn").addEventListener("click", () => {
+        const name = document.getElementById("charName").value.trim() || "Custom Partner";
+        const mood = document.getElementById("charTone").value.trim() || "Romance";
+        const meta = document.getElementById("storyTitle").value.trim() || "Custom Episode";
+        const item = { name, mood, meta, count: "NEW", tag: document.getElementById("langSelect").value.slice(0, 2).toUpperCase() };
+        state.characters.unshift(item);
+        try { localStorage.setItem("vp_chars", JSON.stringify(state.characters)); } catch (_) {}
+        renderGrid();
+        openCharacter(0);
+        addMsg(document.getElementById("charGreeting").value || `Hello {{user}}!`, false, name);
+      });
+
       renderCredits();
-    });
-
-    document.getElementById("apiConfigBtn").addEventListener("click", () => {
-      document.getElementById("apiBaseInput").value = state.apiBase;
-      document.getElementById("apiKeyInput").value = state.apiKey;
-      document.getElementById("apiSheet").classList.add("open");
-    });
-    function closeApi() { document.getElementById("apiSheet").classList.remove("open"); }
-    document.getElementById("saveApiBtn").addEventListener("click", () => {
-      state.apiBase = document.getElementById("apiBaseInput").value.trim() || state.apiBase;
-      state.apiKey = document.getElementById("apiKeyInput").value.trim();
-      localStorage.setItem("vp_api_base", state.apiBase);
-      localStorage.setItem("vp_api_key", state.apiKey);
-      closeApi();
-    });
-
-    // Categories & Story Grid
+      renderGrid();
+      addMsg("Episode 1: Midnight Signal shuru hua. Mood, language, ya studio tab choose karein.", false, "Aria Vance");
+    })();
+  </script>
+</body>
+</html>
